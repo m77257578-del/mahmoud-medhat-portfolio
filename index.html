@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<!-- إعدادات الصفحة والـ SEO -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>محمود مدحت - طالب ومطور ويب</title>
+<meta name="description" content="أنا محمود مدحت، طالب بمدرسة الحامول الثانوية بنين ومنشئ تطبيقات ويب متطورة — معرض شخصي لعرض تطبيقاتي ورحلة تعلّمي في تطوير الواجهات الأمامية وتطبيقات الويب.">
+<meta name="keywords" content="محمود مدحت, طالب ومطور ويب, مطور واجهات أمامية, مطور تطبيقات ويب, منشئ تطبيقات ويب متطورة, طالب مدرسة الحامول الثانوية بنين, رحلة تعلم الويب, تطوير تطبيقات الويب, تطبيقات ويب تقدمية, PWA, منصات تعليمية, تجربة المستخدم UI UX, Responsive and RTL/LTR, TypeScript, JavaScript, HTML, Next.js, React.js, Tailwind CSS, REST APIs, Git, GitHub, Vercel, Frontend Web Developer Egypt">
+<meta name="author" content="محمود مدحت">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="محمود مدحت - طالب ومطور ويب">
+<meta property="og:url" id="ogUrl" content="">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="محمود مدحت - طالب ومطور ويب">
+<meta property="og:description" content="أنا محمود مدحت، طالب بمدرسة الحامول الثانوية بنين ومنشئ تطبيقات ويب متطورة — معرض شخصي لعرض تطبيقاتي ورحلة تعلّمي في تطوير الواجهات الأمامية وتطبيقات الويب.">
+<meta property="og:image" content="/pwa-512x512.png?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="محمود مدحت - طالب ومطور ويب">
+<meta name="twitter:description" content="أنا محمود مدحت، طالب بمدرسة الحامول الثانوية بنين ومنشئ تطبيقات ويب متطورة — معرض شخصي لعرض تطبيقاتي ورحلة تعلّمي في تطوير الواجهات الأمامية وتطبيقات الويب.">
+<meta name="twitter:image" content="/pwa-512x512.png?v=2">
+<meta name="theme-color" content="#0c0c10">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="application-name" content="محمود مدحت - طالب ومطور ويب">
+<meta name="apple-mobile-web-app-title" content="محمود مدحت - طالب ومطور ويب">
+<!-- أيقونات الموقع والتطبيق -->
+<link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png?v=2">
+<link rel="icon" type="image/png" sizes="64x64" href="/favicon.png?v=2">
+<link rel="shortcut icon" href="/favicon.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
+<!-- بيانات التعريف لمحركات البحث -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "محمود مدحت - طالب ومطور ويب",
+      "alternateName": "Mahmoud Medhat - Student & Web Developer",
+      "description": "أنا محمود مدحت، طالب بمدرسة الحامول الثانوية بنين ومنشئ تطبيقات ويب متطورة — تطوير واجهات أمامية وتطبيقات ويب سريعة ومتجاوبة.",
+      "image": "/pwa-512x512.png?v=2",
+      "inLanguage": ["ar", "en"]
+    },
+    {
+      "@type": "Person",
+      "name": "محمود مدحت",
+      "alternateName": "Mahmoud Medhat",
+      "jobTitle": "Frontend & Web App Developer",
+      "image": "/pwa-512x512.png?v=2",
+      "description": "طالب بمدرسة الحامول الثانوية بنين ومنشئ تطبيقات ويب متطورة، أشارك هنا مواهبي وتجاربي التطبيقية ورحلة تعلّمي في تطوير الواجهات الأمامية وتطبيقات الويب.",
+      "knowsAbout": [
+        "Frontend Development",
+        "Web Applications",
+        "UI/UX Design",
+        "TypeScript",
+        "JavaScript",
+        "HTML",
+        "Next.js",
+        "React.js",
+        "Tailwind CSS",
+        "Responsive & RTL/LTR",
+        "REST APIs",
+        "Git & GitHub",
+        "Vercel",
+        "Progressive Web Apps (PWA)"
+      ]
+    }
+  ]
+}
+</script>
+<!-- بنضبط اللغة والاتجاه بدري قبل ما الصفحة تترسم عشان مايحصلش رفة في الشكل -->
+<script>
+(function(){
+  var lang = 'ar';
+  try {
+    var q = new URLSearchParams(location.search).get('lang');
+    var saved = localStorage.getItem('site_lang');
+    if (q === 'en' || q === 'ar') lang = q;
+    else if (saved === 'en' || saved === 'ar') lang = saved;
+  } catch (e) {}
+  window.__SITE_LANG__ = lang;
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'en' ? 'ltr' : 'rtl';
+  var canonicalUrl = window.location.origin + window.location.pathname;
+  var canEl = document.createElement('link');
+  canEl.rel = 'canonical';
+  canEl.id = 'canonicalLink';
+  canEl.href = canonicalUrl;
+  document.head.appendChild(canEl);
+  var ogUrlEl = document.getElementById('ogUrl');
+  if (ogUrlEl) ogUrlEl.setAttribute('content', canonicalUrl);
+  if (lang === 'en') {
+    var enTitle = 'Mahmoud Medhat - Student & Web Developer';
+    var enDesc = 'I am Mahmoud Medhat, a student at El-Hamoul Secondary Boys School and a creator of advanced web applications — a personal showcase of my talents, projects, and web learning journey.';
+    document.title = enTitle;
+    var md = document.querySelector('meta[name="description"]');
+    var ogt = document.querySelector('meta[property="og:title"]');
+    var ogd = document.querySelector('meta[property="og:description"]');
+    var ogs = document.querySelector('meta[property="og:site_name"]');
+    var twt = document.querySelector('meta[name="twitter:title"]');
+    var twd = document.querySelector('meta[name="twitter:description"]');
+    if (md) md.setAttribute('content', enDesc);
+    if (ogt) ogt.setAttribute('content', enTitle);
+    if (ogd) ogd.setAttribute('content', enDesc);
+    if (ogs) ogs.setAttribute('content', enTitle);
+    if (twt) twt.setAttribute('content', enTitle);
+    if (twd) twd.setAttribute('content', enDesc);
+  }
+})();
+</script>
+</head>
+<body id="top">
+<!-- مكان رسم محتوى الموقع -->
+<div id="app"></div><script type="module" src="/src/main.ts"></script>
+</body>
+</html>
