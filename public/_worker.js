@@ -15,7 +15,7 @@ const MODEL_CHAIN = [
   { id: 'gemma-4-31b-it', provider: 'gemini', dailyLimit: 14400 },
 ];
 
-const VISITOR_PER_DAY = 8;
+const VISITOR_PER_DAY = 30;
 const GLOBAL_PER_DAY = 200;
 
 const SYSTEM = [
