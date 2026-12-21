@@ -1,7 +1,6 @@
 /**
  * مساعد موقع محمود مدحت — Pages Function (advanced mode).
- * كل المفاتيح على السيرفر (GEMINI_API_KEY / GROQ_API_KEY / OPENROUTER_API_KEY)
- * ومافيش أى مفتاح فى الكود ولا فى الواجهة.
+ * المفاتيح كلها على السيرفر (GEMINI_API_KEY / GROQ_API_KEY / OPENROUTER_API_KEY).
  *
  * السلسلة: Gemini 3.5 Flash-Lite -> Gemini 3.1 Flash-Lite -> Groq Qwen -> OpenRouter
  * (نفس ترتيب مساعد فهمان). الموديل اللى بيرجع 429 أو 5xx أو بيطول بيتخطى للى بعده.
@@ -78,13 +77,11 @@ async function bump(env, key, next) {
   memCounts.set(key, next);
 }
 
-/* عدادات الموديلات اليومية (فى الـisolate) */
 const modelCounts = new Map();
 
 function modelRemaining(model) {
   const key = `${utcDay()}:${model.id}`;
-  const used = modelCounts.get(key) || 0;
-  return Math.max(0, model.dailyLimit - used);
+  return Math.max(0, model.dailyLimit - (modelCounts.get(key) || 0));
 }
 
 function consumeModel(model) {
@@ -169,58 +166,64 @@ async function runChain(env, prompt) {
   throw lastError || new Error('no model available');
 }
 
-export async function onRequest(context) {
-  const { request, env } = context;
-  const url = new URL(request.url);
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
 
-  if (url.pathname === '/api/chat') {
-    if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
-    if (request.method !== 'POST') return json({ ok: false, error: 'method_not_allowed' }, 405);
+    if (url.pathname === '/api/chat') {
+      if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
+      if (request.method !== 'POST') return json({ ok: false, error: 'method_not_allowed' }, 405);
 
-    let body = {};
-    try {
-      body = await request.json();
-    } catch {
-      body = {};
+      let body = {};
+      try {
+        body = await request.json();
+      } catch {
+        body = {};
+      }
+
+      const message = typeof body.message === 'string' ? body.message.trim().slice(0, 800) : '';
+      if (!message) return json({ ok: false, error: 'empty_message' }, 400);
+
+      const history = Array.isArray(body.history) ? body.history.slice(-8) : [];
+      const historyText = history
+        .filter((m) => m && typeof m.content === 'string')
+        .map((m) => `${m.role === 'assistant' ? 'المساعد' : 'الزائر'}: ${m.content.slice(0, 400)}`)
+        .join('\n');
+      const prompt = historyText ? `${historyText}\nالزائر: ${message}` : message;
+
+      const day = cairoDay();
+      const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+      const visitorKey = `visitor:${day}:${await hash(ip)}`;
+      const totalKey = `port-total:${day}`;
+      const [mine, total] = await Promise.all([readCount(env, visitorKey), readCount(env, totalKey)]);
+
+      if (mine >= VISITOR_PER_DAY || total >= GLOBAL_PER_DAY) {
+        return json({
+          ok: false,
+          limit: true,
+          answer:
+            'أسئلتك النهاردة خلصت 🙏 أنا موجود تانى بكرة. ولو محتاج حاجة بسرعة، صفحة «تواصل معى» فى الموقع توصلك بمحمود على طول.',
+        });
+      }
+
+      await Promise.all([bump(env, visitorKey, mine + 1), bump(env, totalKey, total + 1)]);
+
+      try {
+        const result = await runChain(env, prompt);
+        return json({
+          ok: true,
+          answer: result.answer,
+          model: result.model,
+          remaining: Math.max(0, VISITOR_PER_DAY - (mine + 1)),
+        });
+      } catch {
+        return json({
+          ok: false,
+          answer: 'معلش، المساعد مش قادر يرد دلوقتى. جرب تانى بعد شوية أو كلم محمود من صفحة «تواصل معى».',
+        });
+      }
     }
 
-    const message = typeof body.message === 'string' ? body.message.trim().slice(0, 800) : '';
-    if (!message) return json({ ok: false, error: 'empty_message' }, 400);
-
-    const history = Array.isArray(body.history) ? body.history.slice(-8) : [];
-    const historyText = history
-      .filter((m) => m && typeof m.content === 'string')
-      .map((m) => `${m.role === 'assistant' ? 'المساعد' : 'الزائر'}: ${m.content.slice(0, 400)}`)
-      .join('\n');
-    const prompt = historyText ? `${historyText}\nالزائر: ${message}` : message;
-
-    const day = cairoDay();
-    const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
-    const visitorKey = `visitor:${day}:${await hash(ip)}`;
-    const totalKey = `total:${day}`;
-    const [mine, total] = await Promise.all([readCount(env, visitorKey), readCount(env, totalKey)]);
-
-    if (mine >= VISITOR_PER_DAY || total >= GLOBAL_PER_DAY) {
-      return json({
-        ok: false,
-        limit: true,
-        answer:
-          'أسئلتك النهاردة خلصت 🙏 أنا موجود تانى بكرة. ولو محتاج حاجة بسرعة، صفحة «تواصل معى» فى الموقع توصلك بمحمود على طول.',
-      });
-    }
-
-    await Promise.all([bump(env, visitorKey, mine + 1), bump(env, totalKey, total + 1)]);
-
-    try {
-      const result = await runChain(env, prompt);
-      return json({ ok: true, answer: result.answer, model: result.model, remaining: Math.max(0, VISITOR_PER_DAY - (mine + 1)) });
-    } catch {
-      return json({
-        ok: false,
-        answer: 'معلش، المساعد مش قادر يرد دلوقتى. جرب تانى بعد شوية أو كلم محمود من صفحة «تواصل معى».',
-      });
-    }
-  }
-
-  return env.ASSETS.fetch(request);
-}
+    return env.ASSETS.fetch(request);
+  },
+};
