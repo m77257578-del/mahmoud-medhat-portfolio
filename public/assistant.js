@@ -22,6 +22,16 @@
     + '#mh-assist .mh-sub{font-size:11px;color:#e79aa3;display:flex;align-items:center;gap:5px;margin-top:2px}'
     + '#mh-assist .mh-sub i{width:6px;height:6px;border-radius:999px;background:#34d399;display:inline-block}'
     + '#mh-assist .mh-close{margin-inline-start:auto;background:transparent;border:0;color:#f2b8be;font-size:22px;cursor:pointer;line-height:1;padding:0 4px}'
+    + '#mh-assist .mh-clear{margin-inline-start:auto;background:transparent;border:0;color:#e79aa3;cursor:pointer;line-height:1;padding:4px;display:grid;place-items:center;border-radius:8px}'
+    + '#mh-assist .mh-clear:hover{color:#fff;background:rgba(226,59,78,.18)}'
+    + '#mh-assist .mh-clear svg{width:17px;height:17px;display:block}'
+    + '#mh-assist .mh-close{margin-inline-start:0;background:transparent;border:0;color:#f2b8be;font-size:22px;cursor:pointer;line-height:1;padding:0 4px}'
+    + '#mh-assist .mh-confirm{flex:0 0 auto;display:none;align-items:center;gap:8px;padding:10px 12px;background:#1a0b0e;border-top:1px solid rgba(226,59,78,.3);font-size:12.5px;color:#f4ecec}'
+    + '#mh-assist .mh-confirm.open{display:flex}'
+    + '#mh-assist .mh-confirm span{flex:1}'
+    + '#mh-assist .mh-confirm button{border:0;border-radius:9px;padding:6px 12px;font:inherit;font-size:12.5px;cursor:pointer}'
+    + '#mh-assist .mh-confirm .mh-yes{background:#e23b4e;color:#fff}'
+    + '#mh-assist .mh-confirm .mh-no{background:rgba(255,255,255,.1);color:#f4ecec}'
     + '#mh-assist .mh-body{flex:1 1 auto;min-height:0;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:radial-gradient(circle at 80% 0%,rgba(226,59,78,.08),transparent 60%)}'
     + '#mh-assist .mh-msg{max-width:88%;padding:10px 12px;border-radius:14px;font-size:13.5px;line-height:1.75;white-space:pre-wrap;word-break:break-word}'
     + '#mh-assist .mh-bot{align-self:flex-start;background:#1a1013;border:1px solid rgba(226,59,78,.25);color:#f4ecec}'
@@ -55,8 +65,12 @@
   panel.innerHTML = ''
     + '<div class="mh-head"><img src="' + AVATAR + '" alt=""><div><div class="mh-name">مساعد محمود</div>'
     + '<div class="mh-sub"><i></i> اسألنى عن شغله ومشاريعه</div></div>'
+    + '<button class="mh-clear" type="button" aria-label="حذف المحادثة" title="حذف المحادثة">'
+    + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>'
+    + '</button>'
     + '<button class="mh-close" type="button" aria-label="اقفل">×</button></div>'
     + '<div class="mh-body"></div>'
+    + '<div class="mh-confirm"><span>أمسح المحادثة؟</span><button class="mh-yes" type="button">مسح</button><button class="mh-no" type="button">إلغاء</button></div>'
     + '<form><textarea placeholder="اكتب سؤالك…" rows="1" aria-label="سؤالك"></textarea>'
     + '<button type="submit" aria-label="ابعت">➤</button></form>';
 
@@ -78,14 +92,38 @@
     return el;
   }
 
+  var GREETING = 'أهلاً بيك 👋 أنا مساعد محمود مدحت. اسألنى عن مشاريعه، أو التقنيات اللى بيشتغل بيها، أو إزاى تتواصل معاه.';
+
+  function greet() {
+    greeted = true;
+    bubble(GREETING, 'bot');
+  }
+
   function open() {
     panel.classList.add('open');
-    if (!greeted) {
-      greeted = true;
-      bubble('أهلاً بيك 👋 أنا مساعد محمود مدحت. اسألنى عن مشاريعه، أو التقنيات اللى بيشتغل بيها، أو إزاى تتواصل معاه.', 'bot');
-    }
+    if (!greeted) greet();
     input.focus();
   }
+
+  var confirmBar = panel.querySelector('.mh-confirm');
+  panel.querySelector('.mh-clear').addEventListener('click', function () {
+    confirmBar.classList.add('open');
+  });
+  panel.querySelector('.mh-confirm .mh-no').addEventListener('click', function () {
+    confirmBar.classList.remove('open');
+  });
+  panel.querySelector('.mh-confirm .mh-yes').addEventListener('click', function () {
+    history = [];
+    body.innerHTML = '';
+    confirmBar.classList.remove('open');
+    try {
+      Object.keys(localStorage).forEach(function (key) {
+        if (key.indexOf('mh-assist') === 0) localStorage.removeItem(key);
+      });
+    } catch (e) {}
+    greet();
+    body.scrollTop = body.scrollHeight;
+  });
 
   btn.addEventListener('click', function () {
     if (panel.classList.contains('open')) panel.classList.remove('open');
