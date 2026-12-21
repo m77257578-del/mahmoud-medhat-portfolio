@@ -214,10 +214,12 @@ export default {
     try {
       const result = await runChain(env, prompt);
       return json({ ok: true, answer: result.answer, model: result.model, remaining: Math.max(0, VISITOR_PER_DAY - (mine + 1)) });
-    } catch {
+    } catch (error) {
+      const debug = url.searchParams.get('debug') === '1';
       return json({
         ok: false,
         answer: 'معلش، المساعد مش قادر يرد دلوقتى. جرب تانى بعد شوية أو كلم محمود من صفحة «تواصل معى».',
+        ...(debug ? { debug: String(error && error.message ? error.message : error), keys: { gemini: Boolean(keyFor(env, 'gemini')), groq: Boolean(keyFor(env, 'groq')), openrouter: Boolean(keyFor(env, 'openrouter')) }, kv: Boolean(env.ASSIST_KV) } : {}),
       });
     }
   }
