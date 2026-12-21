@@ -169,8 +169,8 @@ async function runChain(env, prompt) {
   throw lastError || new Error('no model available');
 }
 
-export async function onRequest(context) {
-  const { request, env } = context;
+export default {
+  async fetch(request, env) {
   const url = new URL(request.url);
 
   if (url.pathname === '/api/chat') {
@@ -223,4 +223,5 @@ export async function onRequest(context) {
   }
 
   return env.ASSETS.fetch(request);
-}
+  },
+};
