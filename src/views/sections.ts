@@ -173,7 +173,7 @@ export function workHtml(): string {
     </div>
     <div class="projects-carousel-wrap reveal">
       <div class="projects-grid projects-carousel" id="projectsTrack" tabindex="0" role="region" aria-label="شريط المشاريع التفاعلي">
-        ${PROJECTS.map(cardHtml).join('')}
+        ${PROJECTS.map(cardHtml).join('')}${specialSourceCard()}
       </div>
       <div class="carousel-hint">
         <span class="ch-arrows" aria-hidden="true">‹ ›</span>
@@ -424,4 +424,72 @@ export function footerHtml(): string {
     </div>
   </div>
 </footer>`;
+}
+
+// كارت «مفتوح المصدر» — نفس كارت نسخة Vercel، وروابطه على مستودع الموقع
+export function specialSourceCard(): string {
+  const idx = PROJECTS.length;
+  const repoUrl = 'https://github.com/mahmoud-medhat279/mahmoud-medhat';
+  const zipUrl = 'https://github.com/mahmoud-medhat279/mahmoud-medhat/archive/refs/heads/main.zip';
+  const githubSvg =
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.5.5.09.68-.22.68-.48 0-.24-.01-.87-.01-1.71-2.78.6-3.37-1.34-3.37-1.34-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0 1 12 6.84c.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85 0 1.34-.01 2.42-.01 2.75 0 .27.18.58.69.48A10.01 10.01 0 0 0 22 12c0-5.52-4.48-10-10-10z" fill="currentColor" stroke="none"/></svg>';
+  const downloadSvg =
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>';
+  return `<article class="p-card p-card--special" data-proj-idx="${idx}" data-brand="opensource" data-cat="apps" data-special-source="1">
+  <div class="p-media p-special-media">
+    <button type="button" class="p-special-stage" data-details-idx="${idx}" aria-label="معاينة تفاصيل موقع محمود مدحت المفتوح المصدر">
+      <div class="p-special-grid" aria-hidden="true"></div>
+      <div class="p-special-orb" aria-hidden="true"></div>
+      <span class="p-special-ribbon">✦ مفتوح المصدر · هديتك</span>
+      <div class="p-special-terminal" dir="ltr">
+        <div class="p-special-term-bar">
+          <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+          <span class="p-special-repo">mahmoud-medhat279/mahmoud-medhat</span>
+        </div>
+        <div class="p-special-term-code">
+          <div class="p-special-comment">// صُنع بشغف وإتقان ليكون بيتي الرقمي</div>
+          <div><span class="tk-k">export const</span> <span class="tk-v">portfolio</span> <span class="tk-p">= {</span></div>
+          <div>&nbsp;&nbsp;<span class="tk-v">craft</span><span class="tk-p">:</span> <span class="tk-s">"كود نظيف · سريع · ثنائي اللغة"</span><span class="tk-p">,</span></div>
+          <div>&nbsp;&nbsp;<span class="tk-v">openSource</span><span class="tk-p">:</span> <span class="tk-n">true</span></div>
+          <div><span class="tk-p">};</span></div>
+        </div>
+        <div class="p-special-pills">
+          <span>TypeScript</span><span>Vite</span><span>PWA</span><span>RTL/LTR</span>
+        </div>
+      </div>
+    </button>
+    <span class="p-brand-emblem" aria-hidden="true">${githubSvg}</span>
+  </div>
+  <div class="p-body">
+    <div class="p-identity">
+      <span class="p-brand-mark" aria-hidden="true">${githubSvg}</span>
+      <div class="p-meta-line">
+        <span class="p-meta-tag1">موقعنا هذا · Open Source</span>
+        <span class="p-meta-sep" aria-hidden="true">·</span>
+        <span class="p-meta-tag2 is-opensource">TypeScript · Vite · PWA</span>
+      </div>
+    </div>
+    <h3 title="منصّة «محمود مدحت» — الكود المصدري">منصّة «محمود مدحت» — الكود المصدري</h3>
+    <p>هذا الموقع صُمّم بحب ليكون بيتي الرقمي ومساحتي لمشاركة شغفي وتجاربي معكم. كوده متاح بالكامل كهدية مفتوحة المصدر لكل شغوف يتعلّم؛ استكشفه أو حمّله وابدأ إبداعك!</p>
+    <div class="p-actions">
+      <div class="p-vid-action-row">
+        <a href="${zipUrl}" download="mahmoud-medhat-main.zip" target="_blank" rel="noopener noreferrer" class="p-vid-hero-btn p-dl-hero-btn" title="تنزيل الكود المصدري للموقع بصيغة ZIP من GitHub">
+          <span class="p-vid-hero-ic" aria-hidden="true">${downloadSvg}</span>
+          <span class="p-dl-hero-txt">تحميل الكود المصدري (ZIP)</span>
+        </a>
+      </div>
+      <div class="p-sub-actions p-sub-actions--two">
+        <button type="button" class="p-act-btn p-btn-details" data-details-idx="${idx}" title="تفاصيل وبنية الموقع التقنية">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          <span>قصة الموقع</span>
+        </button>
+        <a href="${repoUrl}" target="_blank" rel="noopener noreferrer" class="p-link-btn p-link p-github-link" title="عرض الكود المصدري على GitHub">
+          ${githubSvg}
+          <span>GitHub</span>
+          ${arrowSvg()}
+        </a>
+      </div>
+    </div>
+  </div>
+</article>`;
 }
