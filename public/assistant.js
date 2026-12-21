@@ -2,7 +2,7 @@
    المنطق كله على السيرفر (/api/chat على Cloudflare)، فالملف ده مافيهوش أى مفاتيح. */
 (function () {
   var API = 'https://mahmoud-medhat.pages.dev/api/chat';
-  var AVATAR = '/assistant-red.svg';
+  var AVATAR = '/assistant-red-robot-72e33ddf.png';
   var history = [];
   var busy = false;
 
@@ -10,7 +10,7 @@
     + '#mh-assist-btn,#mh-assist,#mh-assist *{box-sizing:border-box}'
     + '#mh-assist-btn{position:fixed;right:18px;bottom:18px;left:auto;z-index:2147483000;width:56px;height:56px;border-radius:999px;border:1px solid rgba(226,59,78,.45);background:radial-gradient(circle at 30% 25%,#7a1620,#2a0609 70%);box-shadow:0 10px 30px rgba(226,59,78,.35);cursor:pointer;display:grid;place-items:center;padding:0;transition:transform .18s ease}'
     + '#mh-assist-btn:hover{transform:translateY(-2px)}'
-    + '#mh-assist-btn img{width:30px;height:30px;display:block}'
+    + '#mh-assist-btn img{width:34px;height:34px;display:block;border-radius:50%;object-fit:cover}'
     + '#mh-assist-btn::after{content:"";position:absolute;inset:-4px;border-radius:999px;border:1px solid rgba(226,59,78,.35);animation:mh-pulse 2.6s ease-out infinite}'
     + '@keyframes mh-pulse{0%{opacity:.8;transform:scale(.9)}70%{opacity:0;transform:scale(1.15)}100%{opacity:0}}'
     + '#mh-assist{position:fixed;right:18px;bottom:88px;left:auto;z-index:2147483001;width:360px;max-width:calc(100vw - 36px);max-height:min(560px,calc(100dvh - 120px));display:none;flex-direction:column;overflow:hidden;border-radius:18px;background:#0e0e13;border:1px solid rgba(226,59,78,.3);box-shadow:0 24px 60px rgba(0,0,0,.55);direction:rtl;font-family:inherit}'
