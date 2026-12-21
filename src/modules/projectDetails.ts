@@ -189,6 +189,30 @@ const DETAILS: Record<Language, ProjectInfo[]> = {
         },
       ],
     },
+    {
+      title: 'منصّة «محمود مدحت» — الكود المصدري',
+      type: 'موقع مفتوح المصدر (TypeScript + Vite)',
+      hasDb: false,
+      dbTitle: 'بدون قاعدة بيانات — الموقع ستاتيك بالكامل',
+      dbDesc: 'الموقع بيتبني بـ Vite لملفات ستاتيك، ومحتاجش سيرفر ولا قاعدة بيانات؛ المحتوى كله جوه الكود وبيتنشر على Cloudflare Pages وVercel.',
+      overview: 'الموقع اللي بتشوفه دلوقتى: معرض شخصي بيعرض المشاريع ورحلة التعلّم، بدعم عربي/إنجليزي (RTL/LTR)، وتثبيت كتطبيق PWA. الكود كله متاح على GitHub كهدية مفتوحة المصدر لأي حد بيتعلم.',
+      techStack: [
+        { name: 'TypeScript و Vite', desc: 'كود منظم ومقسم لموديولات ووحدات عرض، وبناء سريع لملفات ستاتيك.' },
+        { name: 'CSS حديث و RTL/LTR', desc: 'تنسيق متجاوب مع دعم الاتجاهين وتبديل لغة فوري.' },
+        { name: 'PWA', desc: 'تثبيت الموقع على الموبايل والكمبيوتر مع عمل جزئي بدون نت.' },
+        { name: 'Cloudflare Pages و Vercel', desc: 'نشر تلقائي من GitHub على استضافتين.' },
+      ],
+      features: [
+        'كود المصدر كامل على GitHub مع ملف ZIP جاهز للتحميل.',
+        'دعم العربية والإنجليزية مع حفظ اختيار اللغة.',
+        'معرض مشاريع مع تفاصيل تقنية لكل مشروع.',
+        'مساعد ذكي داخل الموقع بيجاوب زواره.',
+      ],
+      challenges: [
+        { problem: 'الموقع كان منشور على استضافة واحدة وبقى عايز نسخة تانية مستقلة.', solution: 'نقلت الكود لمستودع على حساب المنصة ونشرته على Cloudflare Pages جنب Vercel من غير ما ألمس الدومين القديم.' },
+        { problem: 'المساعد الذكي محتاج مفاتيح موديلات من غير ما تتكشف للزائر.', solution: 'المفاتيح متخزنة كأسرار على Cloudflare، والواجهة بتنادي endpoint على السيرفر بس.' },
+      ],
+    },
   ],
   en: [
     {
@@ -373,6 +397,30 @@ const DETAILS: Record<Language, ProjectInfo[]> = {
           problem: 'Letting visitors try both shopping and admin tools without real payments.',
           solution: 'Built a full interactive demo mode with sample products and test checkout.',
         },
+      ],
+    },
+    {
+      title: 'Mahmoud Medhat — Source Code',
+      type: 'Open-source site (TypeScript + Vite)',
+      hasDb: false,
+      dbTitle: 'No database — a fully static site',
+      dbDesc: 'Built with Vite into static files; no server or database. The content lives in the code and deploys to Cloudflare Pages and Vercel.',
+      overview: 'The site you are looking at: a personal portfolio with projects and the learning journey, Arabic/English support (RTL/LTR) and PWA install. The whole codebase is public on GitHub as a gift to anyone learning.',
+      techStack: [
+        { name: 'TypeScript and Vite', desc: 'Organised modules and view units with a fast static build.' },
+        { name: 'Modern CSS, RTL/LTR', desc: 'Responsive layout supporting both directions with instant language switching.' },
+        { name: 'PWA', desc: 'Installs on phone and desktop and keeps working partly offline.' },
+        { name: 'Cloudflare Pages and Vercel', desc: 'Automatic deploys from GitHub to two hosts.' },
+      ],
+      features: [
+        'Full source on GitHub plus a ready ZIP download.',
+        'Arabic and English with the choice remembered.',
+        'A projects gallery with technical detail for each project.',
+        'A built-in AI assistant that answers visitors.',
+      ],
+      challenges: [
+        { problem: 'The site was published on a single host and needed an independent second copy.', solution: 'Moved the code to a repo on the platform account and deployed it to Cloudflare Pages alongside Vercel without touching the old domain.' },
+        { problem: 'The assistant needs model keys that must never reach a visitor.', solution: 'Keys are stored as Cloudflare secrets and the UI only calls a server-side endpoint.' },
       ],
     },
   ],
