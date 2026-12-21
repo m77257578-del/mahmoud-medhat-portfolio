@@ -8,6 +8,7 @@
 
   var css = ''
     + '#mh-assist-btn,#mh-assist,#mh-assist *{box-sizing:border-box}'
+    + '#mh-assist .mh-head{position:static;margin:0;width:auto;max-width:none;transform:none;height:auto;box-shadow:none;border-radius:0}'
     + '#mh-assist-btn{position:fixed;right:18px;bottom:18px;left:auto;z-index:2147483000;width:56px;height:56px;border-radius:999px;border:1px solid rgba(226,59,78,.45);background:radial-gradient(circle at 30% 25%,#7a1620,#2a0609 70%);box-shadow:0 10px 30px rgba(226,59,78,.35);cursor:pointer;display:grid;place-items:center;padding:0;transition:transform .18s ease}'
     + '#mh-assist-btn:hover{transform:translateY(-2px)}'
     + '#mh-assist-btn img{width:34px;height:34px;display:block;border-radius:50%;object-fit:cover}'
@@ -15,8 +16,8 @@
     + '@keyframes mh-pulse{0%{opacity:.8;transform:scale(.9)}70%{opacity:0;transform:scale(1.15)}100%{opacity:0}}'
     + '#mh-assist{position:fixed;right:18px;bottom:88px;left:auto;z-index:2147483001;width:360px;max-width:calc(100vw - 36px);max-height:min(560px,calc(100dvh - 120px));display:none;flex-direction:column;overflow:hidden;border-radius:18px;background:#0e0e13;border:1px solid rgba(226,59,78,.3);box-shadow:0 24px 60px rgba(0,0,0,.55);direction:rtl;font-family:inherit}'
     + '#mh-assist.open{display:flex}'
-    + '#mh-assist header{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:12px 14px;background:linear-gradient(120deg,#2a0609,#0e0e13 70%);border-bottom:1px solid rgba(226,59,78,.22)}'
-    + '#mh-assist header img{width:34px;height:34px;border-radius:999px;background:radial-gradient(circle at 30% 25%,#7a1620,#2a0609 70%);padding:3px;object-fit:cover}'
+    + '#mh-assist .mh-head{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:12px 14px;background:linear-gradient(120deg,#2a0609,#0e0e13 70%);border-bottom:1px solid rgba(226,59,78,.22)}'
+    + '#mh-assist .mh-head img{width:34px;height:34px;border-radius:999px;background:radial-gradient(circle at 30% 25%,#7a1620,#2a0609 70%);padding:3px;object-fit:cover}'
     + '#mh-assist .mh-name{font-weight:800;font-size:15px;color:#fff;line-height:1.2}'
     + '#mh-assist .mh-sub{font-size:11px;color:#e79aa3;display:flex;align-items:center;gap:5px;margin-top:2px}'
     + '#mh-assist .mh-sub i{width:6px;height:6px;border-radius:999px;background:#34d399;display:inline-block}'
@@ -50,9 +51,9 @@
   panel.id = 'mh-assist';
   panel.setAttribute('aria-live', 'polite');
   panel.innerHTML = ''
-    + '<header><img src="' + AVATAR + '" alt=""><div><div class="mh-name">مساعد محمود</div>'
+    + '<div class="mh-head"><img src="' + AVATAR + '" alt=""><div><div class="mh-name">مساعد محمود</div>'
     + '<div class="mh-sub"><i></i> اسألنى عن شغله ومشاريعه</div></div>'
-    + '<button class="mh-close" type="button" aria-label="اقفل">×</button></header>'
+    + '<button class="mh-close" type="button" aria-label="اقفل">×</button></div>'
     + '<div class="mh-body"></div>'
     + '<form><textarea placeholder="اكتب سؤالك…" rows="1" aria-label="سؤالك"></textarea>'
     + '<button type="submit" aria-label="ابعت">➤</button></form>';
