@@ -14,7 +14,7 @@
     + '#mh-assist-btn img{width:34px;height:34px;display:block;border-radius:50%;object-fit:cover}'
     + '#mh-assist-btn::after{content:"";position:absolute;inset:-4px;border-radius:999px;border:1px solid rgba(226,59,78,.35);animation:mh-pulse 2.6s ease-out infinite}'
     + '@keyframes mh-pulse{0%{opacity:.8;transform:scale(.9)}70%{opacity:0;transform:scale(1.15)}100%{opacity:0}}'
-    + '#mh-assist{position:fixed;right:18px;bottom:88px;left:auto;z-index:2147483001;width:360px;max-width:calc(100vw - 36px);max-height:min(560px,calc(100dvh - 120px));display:none;flex-direction:column;overflow:hidden;border-radius:18px;background:#0e0e13;border:1px solid rgba(226,59,78,.3);box-shadow:0 24px 60px rgba(0,0,0,.55);direction:rtl;font-family:inherit}'
+    + '#mh-assist{position:fixed;margin:0;padding:0;right:18px;bottom:88px;left:auto;z-index:2147483001;width:360px;max-width:calc(100vw - 36px);max-height:min(560px,calc(100dvh - 120px));display:none;flex-direction:column;overflow:hidden;border-radius:18px;background:#0e0e13;border:1px solid rgba(226,59,78,.3);box-shadow:0 24px 60px rgba(0,0,0,.55);direction:rtl;font-family:inherit}'
     + '#mh-assist.open{display:flex}'
     + '#mh-assist .mh-head{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:12px 14px;background:linear-gradient(120deg,#2a0609,#0e0e13 70%);border-bottom:1px solid rgba(226,59,78,.22)}'
     + '#mh-assist .mh-head img{width:34px;height:34px;border-radius:999px;background:radial-gradient(circle at 30% 25%,#7a1620,#2a0609 70%);padding:3px;object-fit:cover}'
@@ -49,7 +49,7 @@
   btn.setAttribute('aria-label', 'افتح مساعد محمود');
   btn.innerHTML = '<img src="' + AVATAR + '" alt="">';
 
-  var panel = document.createElement('section');
+  var panel = document.createElement('div');
   panel.id = 'mh-assist';
   panel.setAttribute('aria-live', 'polite');
   panel.innerHTML = ''
