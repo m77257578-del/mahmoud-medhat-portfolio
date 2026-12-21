@@ -33,10 +33,10 @@
     + '#mh-assist button[type=submit]:disabled{opacity:.55;cursor:default}'
     + '@media (max-width:480px){'
     + '#mh-assist-btn{right:12px;bottom:12px}'
-    + '#mh-assist{left:12px;right:12px;top:16px;bottom:16px;width:auto;max-width:none;height:auto;max-height:none;border-radius:22px}'
-    + '#mh-assist .mh-head{border-radius:22px 22px 0 0}'
+    + '#mh-assist{left:9px;right:9px;top:auto;bottom:96px;width:auto;max-width:none;height:min(520px,calc(100vh - 200px));max-height:none;border-radius:26px}'
+    + '#mh-assist .mh-head{border-radius:26px 26px 0 0}'
     + '#mh-assist .mh-body{flex:1 1 auto;min-height:0;max-height:none}'
-    + '#mh-assist form{border-radius:0 0 22px 22px}'
+    + '#mh-assist form{border-radius:0 0 26px 26px}'
     + '}';
 
   var style = document.createElement('style');
