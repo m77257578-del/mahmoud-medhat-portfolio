@@ -33,8 +33,10 @@
     + '#mh-assist button[type=submit]:disabled{opacity:.55;cursor:default}'
     + '@media (max-width:480px){'
     + '#mh-assist-btn{right:12px;bottom:12px}'
-    + '#mh-assist{inset:0;width:auto;max-width:none;height:100dvh;max-height:100dvh;border-radius:0;border:0}'
+    + '#mh-assist{left:12px;right:12px;top:16px;bottom:16px;width:auto;max-width:none;height:auto;max-height:none;border-radius:22px}'
+    + '#mh-assist .mh-head{border-radius:22px 22px 0 0}'
     + '#mh-assist .mh-body{flex:1 1 auto;min-height:0;max-height:none}'
+    + '#mh-assist form{border-radius:0 0 22px 22px}'
     + '}';
 
   var style = document.createElement('style');
