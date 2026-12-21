@@ -70,3 +70,29 @@ npm run build
 - **تعديل تفاصيل المشاريع:** من داخل ملف `src/modules/projectDetails.ts`.
 - **تغيير روابط الفيديوهات والوسائط:** من داخل ملف `src/modules/secureMedia.ts`.
 - **تعديل بيانات التواصل:** من داخل ملف `src/modules/contact.ts` و`src/views/sections.ts`.
+
+---
+
+## مساعد الموقع (المساعد الذكى)
+
+المساعد بيشتغل على Cloudflare Pages Function، والواجهة بتنادى عليه برابط مطلق
+(`https://mahmoud-medhat.pages.dev/api/chat`) علشان يشتغل على أى استضافة للموقع.
+
+**الملفات:**
+- `public/assistant.js` — واجهة الشات (مافيهاش أى مفاتيح).
+- `public/_worker.js` — الـFunction: المسار `/api/chat`، سلسلة الموديلات، وعدّاد الأسئلة.
+- `public/assistant-red-robot-*.png` — صورة المساعد.
+
+**المطلوب على مشروع Cloudflare Pages (بيئة Production):**
+| النوع | الاسم | الغرض |
+| --- | --- | --- |
+| Secret | `GEMINI_API_KEY` | أول موديلين فى السلسلة |
+| Secret | `GROQ_API_KEY` | الموديل الثالث |
+| Secret | `OPENROUTER_API_KEY` | موديلات OpenRouter |
+| KV binding | `ASSIST_KV` | عدّاد الأسئلة (30 للزائر/يوم و200 إجمالى) |
+
+من غير أى مفتاح، المساعد بيرد برسالة مؤدبة إنه مش قادر يرد دلوقتى — الموقع نفسه بيفضل شغال.
+
+**ترتيب السلسلة:** Gemini 3.5 Flash-Lite → Gemini 3.1 Flash-Lite → Groq Qwen3.8 27B →
+OpenRouter Nemotron 3 Ultra (free) → OpenRouter GLM 5.3 (free) → Gemma 4 31B.
+أى موديل بيرجع 429 أو 5xx أو بيطول بيتخطى للى بعده.
